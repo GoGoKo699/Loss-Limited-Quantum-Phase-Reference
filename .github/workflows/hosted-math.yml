@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      CAPTURE_REVISION: 3f74a095080e0077cd7f63d08c30986604254504
+      CAPTURE_REVISION: ff039e148bfb82361c6a708e70d70d84d3a5d760
       CAPTURE_SCOPE: full
     steps:
       - name: Check out the validation helpers

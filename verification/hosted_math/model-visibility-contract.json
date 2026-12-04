@@ -8,6 +8,13 @@
       "required_text": [
         "0<v≤1"
       ]
+    },
+    {
+      "path": "science/weak-loss.md",
+      "index": 83,
+      "source_sha256": "9706a2a53d4db4d5de011dd042f7fa798fb489470524cc0b84bae27de0f09c59",
+      "expected_text": "1−hreadout≤∑n‖anen,⋅−an−1en−1,⋅‖22,‖anen−an−1en−1‖22=(an−an−1)2+anan−1‖en−en−1‖22."
     }
   ]
 }
+
