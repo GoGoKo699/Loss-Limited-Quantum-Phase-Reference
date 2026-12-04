@@ -8,7 +8,7 @@ Two stations, Alice and Bob, receive one delocalized signal photon on each trial
 1&v e^{-i\theta}\\
 v e^{i\theta}&1
 \end{pmatrix},
-\qquad 0<v\leq1 .
+\qquad 0\lt v\leq1 .
 ```
 
 The phase $`\theta`$ is the parameter, and the known visibility $`v`$ is fixed. An unrestricted measurement on the signal has local Fisher information $`v^2`$. Its Bloch vector has length $`v`$ and rotates in the equatorial plane at unit angular speed. The receiver can use a previously established operating point.
