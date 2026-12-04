@@ -1,0 +1,94 @@
+name: Hosted mathematics validation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/hosted-math.yml'
+      - 'verification/hosted_math/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-math-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CAPTURE_REVISION: bb97d8a3e2fbec7079a1038fbc96e26a1858511f
+      CAPTURE_SCOPE: full
+      PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/playwright-browsers
+      NODE_PATH: ${{ runner.temp }}/math-runtime/node_modules
+    steps:
+      - name: Check out the validation helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the pinned scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Prepare the collector with the runner’s Chrome
+        run: |
+          set -euo pipefail
+          if command -v google-chrome >/dev/null 2>&1; then
+            chrome=$(command -v google-chrome)
+          elif command -v chromium >/dev/null 2>&1; then
+            chrome=$(command -v chromium)
+          else
+            echo 'No runner-provided Chrome or Chromium executable is available.' >&2
+            exit 1
+          fi
+          "$chrome" --version
+          npm install --prefix "$RUNNER_TEMP/math-runtime" playwright@1.56.1 mathjax-full@3.2.1
+          target=$(node <<'JS'
+          const path = require('node:path');
+          const dir = path.dirname(require.resolve('playwright-core/package.json'));
+          const { registry } = require(path.join(dir, 'lib/server/registry/index.js'));
+          console.log(registry.findExecutable('chromium-headless-shell').executablePath());
+          JS
+          )
+          mkdir -p "$(dirname "$target")"
+          ln -s "$chrome" "$target"
+          node - <<'JS'
+          const { chromium } = require('playwright');
+          (async () => {
+            const browser = await chromium.launch({ headless: true });
+            console.log(browser.version());
+            await browser.close();
+          })().catch((error) => { console.error(error); process.exitCode = 1; });
+          JS
+      - name: Probe the hosted model at both widths
+        if: env.CAPTURE_SCOPE == 'probe'
+        run: |
+          node verification/hosted_math/probe_hosted_math.cjs \
+            --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" \
+            --revision "$CAPTURE_REVISION" --page science/model.md \
+            --output "$RUNNER_TEMP/hosted-probe"
+      - name: Compare all pages at both widths
+        if: env.CAPTURE_SCOPE == 'full'
+        run: |
+          node verification/hosted_math/capture_hosted_math.cjs \
+            --root "$GITHUB_WORKSPACE/checked-source" --repository "$GITHUB_REPOSITORY" \
+            --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math"
+      - name: Retain reports and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-probe
+            ${{ runner.temp }}/hosted-math
+          if-no-files-found: warn
+          retention-days: 14
