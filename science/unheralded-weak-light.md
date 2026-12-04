@@ -1,0 +1,17 @@
+# Attaining the fixed-loss benchmark with unheralded light
+
+The [fixed-loss theorem](asymptotics.md) takes one signal photon per trial. In the symmetric case its deficit is $`q/(\eta N)+o(N^{-1})`$, where $`q=1-\eta`$ and $`0<\eta<1`$. In an unheralded weak-light slot the signal is vacuum with probability $`1-\epsilon`$ and a balanced delocalized photon with probability $`\epsilon`$. The comparable fraction is $`h_N^{\mathrm{weak}}=\lim_{\epsilon\to0}F_N(\phi_0)/\epsilon`$ at a specified phase $`\phi_0`$, including every incoming slot. Take this limit at fixed photon budgets and a fixed finite optical architecture before taking $`N\to\infty`$.
+
+Allocate $`R`$ of the $`N`$ launched reference photons to auxiliary modes and the remaining $`n=N-R`$ photons to one bulk mode per arm. The [sister project's proof and verifier](https://github.com/GoGoKo699/Weak-Light-Loss-Readout/blob/main/science/auxiliary-threshold.md) give the following threshold under ideal local number-invariant operations and classical communication, with no supplied signal-presence record.
+
+In the regime $`R=O(\log N)`$, the deficit $`1-h_N^{\mathrm{weak}}=q/(\eta N)+o(N^{-1})`$ is attainable exactly when $`Nq^{R/2}\to0`$. The sharp coefficient of $`\log N`$ is $`2/\log(1/q)`$, with $`R-2\log N/\log(1/q)\to+\infty`$ required at the boundary. The converse permits bulk–auxiliary entanglement and coherent superpositions of local auxiliary launch counts with fixed total $`R`$.
+
+For fixed local counts $`r_A+r_B=R`$, give every cross-arm photon pair its own virtual Bell state. Each physical photon stores all its virtual halves in separate factors of its single-photon mode space. Each lab resolves which leg arrived without reading its internal state. If each arm has at least one surviving leg, the labs share an intact Bell pair. Each applies a local signal-controlled phase flip to its half, then reads its half in the equatorial basis. The product of the two signs signals occupation, and either signal location gives the same tag state. The labs then use the [bulk parity receiver](receiver.md).
+
+For the construction, a balanced split minimizes the probability $`q^{r_A}+q^{r_B}-q^R`$ of an empty auxiliary arm. Moving $`O(\log N)`$ photons out of the bulk changes its leading deficit only by $`o(N^{-1})`$.
+
+For the converse, consider charge sectors whose loss labels contain more than $`R`$ bulk losses in each arm. In those sectors, the vacuum constraints on local measurement effects eliminate the contribution of the component with no surviving auxiliary photon at the opposite arm from the signal. The proof applies these constraints across auxiliary loss patterns to handle coherent allocations. The discarded signal weight is at least $`(1-o(1))q^{R/2}`$ for a reference with an $`O(N^{-1})`$ deficit, and its cost adds to the leading bulk deficit.
+
+At $`\eta=7/8`$, $`N=7`$ and $`R=4`$, two designated Bell pairs give an intact pair on seven masks. Packing four virtual Bell pairs into two four-rail photons per arm gives an intact pair on nine masks. The additional masks keep $`A_1,B_2`$ or $`A_2,B_1`$ alone. The sister project's [finite comparison](https://github.com/GoGoKo699/Weak-Light-Loss-Readout/blob/main/science/auxiliary-threshold.md) accounts for every mask, including the no-bulk-loss fallback when no Bell pair survives.
+
+See [Weak-Light Loss Readout](https://github.com/GoGoKo699/Weak-Light-Loss-Readout) for the vacuum-plus-photon model and its earlier parity-record schemes.

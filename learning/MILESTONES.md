@@ -46,7 +46,7 @@ How does a small shift of phase change what can be inferred from repeated outcom
 
 ### M11 · Conditional and per-launch information
 
-What happens to precision accounting when the measurement identifies a favorable sector? Combine M05 and M10 to weight each sector by its probability. Identify the resources charged per launch and the role of a separately supplied signal photon. [Worked example](BARTLETT_RUDOLPH_SPEKKENS_BRIDGE.md#worked-example-with-one-launched-reference-photon)
+What happens to precision accounting when the measurement identifies a favorable sector? Combine M05 and M10 to weight each sector by its probability. Identify the resources charged per launch and the role of a separately supplied signal photon. For a vacuum-plus-photon slot, identify the slot occupancy probability and the separate probability of a usable tag record. [Worked example](BARTLETT_RUDOLPH_SPEKKENS_BRIDGE.md#worked-example-with-one-launched-reference-photon) · [Unheralded weak light](../science/unheralded-weak-light.md)
 
 ### M12 · The complete estimation interface
 
@@ -124,4 +124,4 @@ What changes when transmissivities approach one as $`N`$ grows? Combine M21, M25
 
 ### M30 · Read the result as a receiver specification
 
-What information can the experiment promise from a stated optical budget? Bring M12, M17 and M26–M29 together to choose the applicable theorem, count launched photons and all outcomes, and identify the required charge-preserving controls. Trace any finite-size numerical comparison back to its actual theorem or construction. [Model](../science/model.md) · [Verification](../verification/README.md)
+What information can the experiment promise from a stated optical budget? Bring M12, M17 and M26–M29 together to choose the applicable theorem, count launched photons and all outcomes, and identify the required charge-preserving controls. Trace any finite-size numerical comparison back to its actual theorem or construction. For an unheralded slot, compare the probability that a balanced tag allocation loses all tags in one arm with the order of the fixed-loss deficit. Identify the charge-sector constraint that extends the threshold to coherent arm allocations. [Model](../science/model.md) · [Verification](../verification/README.md) · [Unheralded weak light](../science/unheralded-weak-light.md)
