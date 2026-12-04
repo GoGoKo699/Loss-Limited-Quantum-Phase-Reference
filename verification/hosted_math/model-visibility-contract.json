@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "expressions": [
+    {
+      "path": "science/model.md",
+      "index": 2,
+      "source_sha256": "af55e840209a6b9d96fd2b3bfea73d102f88cd7d8d5cbed267e42f44580c6427",
+      "required_text": [
+        "0<v≤1"
+      ]
+    }
+  ]
+}
