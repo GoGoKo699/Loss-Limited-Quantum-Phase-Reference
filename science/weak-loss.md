@@ -49,7 +49,7 @@ In one surviving-charge sector, collect the amplitudes of the two source allocat
 
 ```math
 \begin{aligned}
-1-h_{mathrm{readout}}&\leq\sum_n\left\|a_n e_{n,\cdot}-a_{n-1}e_{n-1,\cdot}\right\|_2^2,\\
+1-h_{\mathrm{readout}}&\leq\sum_n\left\|a_n e_{n,\cdot}-a_{n-1}e_{n-1,\cdot}\right\|_2^2,\\
 \left\|a_ne_n-a_{n-1}e_{n-1}\right\|_2^2
 &=(a_n-a_{n-1})^2+a_na_{n-1}\|e_n-e_{n-1}\|_2^2.
 \end{aligned}
