@@ -30,6 +30,7 @@ The bound allows mixed multimode references of the same launch photon count. The
 | Why can extra modes and an arbitrary local receiver do no better? | [Finite converse](science/converse.md) |
 | How should the source allocate photons at fixed loss? | [Fixed-loss theorem](science/asymptotics.md) |
 | How does the coefficient change at a fixed expected number of losses? | [Weak-loss crossover](science/weak-loss.md) |
+| How can an unheralded weak-light slot attain the same leading deficit? | [Auxiliary-photon threshold](science/unheralded-weak-light.md) |
 | Which results and methods carry over from interferometry and quantum telescopy? | [Related work](references/RELATED_WORK.md) |
 
 ## Learn the project

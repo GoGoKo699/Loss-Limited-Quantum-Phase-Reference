@@ -9,6 +9,7 @@
 - [Converse](science/converse.md): Upper bound permitting mixed multimode references and proof-only loss-split flags.
 - [Fixed transmission](science/asymptotics.md): Sharp coefficient and two-mode sine-band construction.
 - [Weak loss](science/weak-loss.md): Exact Dirichlet crossover coefficient.
+- [Unheralded weak light](science/unheralded-weak-light.md): Auxiliary tags recover the fixed-loss benchmark at a sharp logarithmic threshold. The converse permits coherent allocations and entanglement between bulk and auxiliary photons.
 - [Attribution](references/RELATED_WORK.md): Lossy direct-probe metrology and distributed optical receiver comparisons.
 
 ## Learning and verification

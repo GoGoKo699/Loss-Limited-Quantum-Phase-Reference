@@ -54,3 +54,9 @@ When only one arm loses photons, $`N+1`$ minus the measured total identifies tha
 At fixed imperfect transmission, the optimal large reference packs most of its weight around an allocation fraction determined by the two efficiencies. A smooth band leaves neighboring allocations nearly indistinguishable while keeping the bulk of the photons near that fraction.
 
 When the loss probabilities shrink as $`\lambda_i/N`$, widely separated allocations can matter. On the allocation scale $`x=n/N`$, the hidden loss counts approach independent Poisson counts with means $`\lambda_Ax`$ and $`\lambda_B(1-x)`$. Smoothing adjacent amplitudes gives a derivative penalty for the limiting number profile. The loss records add a penalty that grows at the boundary of an imperfect arm. The optimized sum is the lowest energy of a Dirichlet operator on $`(0,1)`$. [Weak-loss crossover](../science/weak-loss.md)
+
+## When the signal slot can be vacuum
+
+The two local charges can have the same values in a vacuum slot and in a slot carrying one signal photon. A surviving shared Bell tag provides a separate presence record. Each lab couples its signal occupation to its local tag qubit within a fixed photon-number sector. The two possible signal locations induce the same change of Bell phase, so the tag parity distinguishes vacuum from a photon without identifying the lab it reached.
+
+The source now counts the tag photons in its reference budget, and the Fisher information weights the usable records by their probability per incoming slot. Compare the probability that one arm loses all its fixed-route tags with the order of the bulk deficit. The converse uses vacuum constraints in each charge sector to extend that budget requirement to coherent arm allocations. [Unheralded weak light](../science/unheralded-weak-light.md)
