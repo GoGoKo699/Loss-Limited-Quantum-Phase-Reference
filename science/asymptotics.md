@@ -40,7 +40,7 @@ At the extreme allocation indices only the first term contributes. The square-ro
 
 ## Adjacent binomial laws
 
-Let $`L\sim\mathrm{Bin}(k,q)`$ with fixed $`q=1-\eta`$. The probability ratio of the $`k-1`$-trial law to the $`k`$-trial law, with the same loss probability $`q`$, is $`R=(k-L)/(\eta k)`$. The squared distance of the two square-root laws is $`\mathbb E[(1-\sqrt R)^2]`$. Since $`\mathbb E R=1`$ and $`\operatorname{Var}R=q/(\eta k)`$,
+Let $`L\sim\mathrm{Bin}(k,q)`$ with fixed $`q=1-\eta`$. The probability ratio of the $`k-1`$-trial law to the $`k`$-trial law, with the same loss probability $`q`$, is $`R=(k-L)/(\eta k)`$. The squared distance of the two square-root laws is $`\mathbb E[(1-\sqrt R)^2]`$. Since $`\mathbb E R=1`$ and $`\mathrm{Var}R=q/(\eta k)`$,
 
 ```math
 \mathbb E[(1-\sqrt R)^2]=\frac{q}{4\eta k}+O_\eta(k^{-3/2}).

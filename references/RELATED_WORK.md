@@ -22,6 +22,6 @@ For unit signal visibility, a scalar bound in the reference-assisted task follow
 F\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
 ```
 
-Before the charge restriction the product family has QFI matrix $`\operatorname{diag}(1,F_R)`$. Positive semidefinite domination yields $`F\le F_R/(1+F_R)`$. In particular the direct-probe bound $`F_R\le N/C`$ implies $`F\le N/(N+C)`$ for two-mode references at unit visibility. The project gives a direct charge-block converse for arbitrary mixed, multimode inputs, a finite variational characterization when only one arm is lossy, and an attainable receiver that uses the observed local charges and counts every trial. The bound on the reference family by itself supplies neither the receiver nor the finite charge-block optimum.
+Before the charge restriction the product family has QFI matrix $`\mathrm{diag}(1,F_R)`$. Positive semidefinite domination yields $`F\le F_R/(1+F_R)`$. In particular the direct-probe bound $`F_R\le N/C`$ implies $`F\le N/(N+C)`$ for two-mode references at unit visibility. The project gives a direct charge-block converse for arbitrary mixed, multimode inputs, a finite variational characterization when only one arm is lossy, and an attainable receiver that uses the observed local charges and counts every trial. The bound on the reference family by itself supplies neither the receiver nor the finite charge-block optimum.
 
 [BibTeX bibliography](references.bib)
