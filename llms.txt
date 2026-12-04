@@ -1,0 +1,17 @@
+# Loss-Limited Quantum Phase Reference
+
+> Local estimation of an independent delocalized single-photon phase with a lossy shared fixed-number reference. The arbitrary-reference converse and the two-mode local parity receiver have matching fixed-loss and weak-loss asymptotics.
+
+## Scientific reading
+- [Overview](README.md): Question, exact asymptotic quantities, scope, and reading routes.
+- [Model](science/model.md): One signal photon, known visibility, launched reference photon count, pure loss, and local number-conserving measurement.
+- [Receiver](science/receiver.md): Physical block weights, coherence after tracing the loss split, parity readout, and finite one-arm optimum.
+- [Converse](science/converse.md): Upper bound permitting mixed multimode references and proof-only loss-split flags.
+- [Fixed transmission](science/asymptotics.md): Sharp coefficient and two-mode sine-band construction.
+- [Weak loss](science/weak-loss.md): Exact Dirichlet crossover coefficient.
+- [Attribution](references/RELATED_WORK.md): Lossy direct-probe metrology and distributed optical receiver comparisons.
+
+## Learning and verification
+- [Learning route](learning/README.md): Bartlett–Rudolph–Spekkens source, bridge, and worked one-photon example.
+- [Milestone map](learning/MILESTONES.md): The 30 project milestones and their dependencies.
+- [Verification](verification/README.md): Independent Fock-space checks and illustrative finite-size numerics.
